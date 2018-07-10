@@ -1,6 +1,9 @@
 ## Table of Contents
+
 [Explanation of Files](#Explanation of Files)
+
     [Input](#Input)
+
     [Output](#Output)
 
 # Explanation of Files
