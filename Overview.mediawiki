@@ -19,7 +19,7 @@ A Structure object is created for every structure in the PDB which includes crys
 
 == Downloading and Storing Structure Objects ==
 
-The script <code>pdb_crystal_database.py</code> has the ability to generate and search 
+The script <code>pdb_crystal_database.py</code> has the ability to generate and search through the database of Structures. The database is stored as a list of Structure objects serialized to a file called <code>structures.pkl</code> (see [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#structures Structure Files]). The function <code>fetchStructures()</code> is responsible for building the Structure file. In order to avoid downloading the information of a PDB ID that is already in the database, as well as to allow segmented downloading, the function takes the Structure file as an input as well as an output, ignoring PDB IDs which are already in the Structure file. The function also ignores PDB IDs that don't have crystallization details associated with them (see [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#codepdbs_without_detailsjsoncode <code>pdbs_without_details.json</code>]. If either of these files are not found, the function will create them and load them with the relevant information. In order to account for changes to the PDB, the function includes parameters to configure which PDBs are ignored (see the in-code documentation for details). If a PDB ID that already has a structure in the file is downloaded again, it will be updated.
 
 == Parsing Crystallization Details into Compounds List ==
 
