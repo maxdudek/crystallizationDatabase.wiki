@@ -13,8 +13,29 @@ A Structure object is created for every structure in the PDB which includes crys
 * <code>String method</code>: The method of crystallization, found under the "Experiment" tab of the PDB page (<code>method=None</code> if no method is found).
 * <code>float resolution</code>: The High Overall resolution in ångströms, found under "Data Collection" in the "Experiment" tab of the PDB page (<code>resolution=None</code> if no resolution is found).
 * <code>String[] sequences</code>: A list of all sequences associated with the structure, in the order they appear in the PDB.
-* <code>String[] compounds</code>: A formatted list of the chemical compounds in the crystallization details, followed by their concentration. This list is initialized as empty, but gets filled by the <code>structure.parseDetails()</code> function, which pulls out the compounds from the crystallization details and adds them to the list. See the section on parsing details below for more info.
+* <code>String[] compounds</code>: A formatted list of the chemical compounds in the crystallization details, followed by their concentration. This list is initialized as empty when the structure is created, but gets filled by the <code>structure.parseDetails()</code> function, which pulls out the compounds from the crystallization details and adds them to the list. See the section on parsing details below for more info.
 
 == Parsing Crystallization Details into Compounds List ==
 
-This database was built by parsing the inconsistently-formatted crystallization details in the PDB into a consistently formatted list of compounds for computational analysis.
+This database is built by parsing the inconsistently-formatted crystallization details in the PDB into a consistently formatted list of compounds for computational analysis. This is done through the <code>structure.parseDetails()</code> function, which extracts compound names, and the <code>structure.standardizeNames()</code> function, which standardizes the names of compounds based on a dictionary of the possible representations of each compound (see [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#compound_dictionaryjson compound_dictionary.json] for more info).
+
+Below is an example of the detail parsing for one structure (PBD ID 3DZU):
+<pre>
+exampleStructure.details == "15-18% PEG 3350, 25mM MgCl2, 100mM NH4Cl, 5mM DTT and 0.1M MES, pH 6.5, VAPOR DIFFUSION, HANGING DROP, temperature 277K"
+</pre>
+After parsing details:
+<pre>
+exampleStructure.compounds == ['PEG 3350', '16.5%', 'mgcl2', '25', 'nh4cl', '100', 'dtt', '5', 'mes', '100.0']
+</pre>
+The function pulls out each individual compound and places the concentration (in mM or %) directly after in the list.
+
+After standardizing names:
+<pre>
+exampleStructure.compounds == ['PEG 3350', '16.5%', 'magnesium chloride', '25', 'ammonium chloride', '100', 'DTT', '5', 'MES', '100.0']
+</pre>
+
+This example demonstrates several features of the detail parsing function:
+* Molar (M) and micromolar (uM) concentrations are converted to mM
+* Percent (%) concentrations can be associated with (w/v) or (v/v) specifications (e.g. <code>'20% w/v'</code>)
+* Ranges of concentrations are averaged to produce one concentration for each compound
+* Names of chemical compounds are standardized (see [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#compound_dictionaryjson compound_dictionary.json] for explanation of how names are standardized)
