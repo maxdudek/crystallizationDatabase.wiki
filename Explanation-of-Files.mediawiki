@@ -4,7 +4,7 @@
 
 === <code>compound_dictionary.json</code> ===
 
-A json representation of the compound dictionary, loaded in as <code>compoundDictionary</code>. This is the dictionary that is used to standardize the chemical names. For consistency, all keys are turned to lowercase and have certain characters removed by the <code>getKey()</code> function in <code>misc_functions.py</code>. In this way, variants such as “NaAcetate”, “Na-acetate”, and “na acetate” can all be covered by the same “naacetate” key. For information on how the names are standardized, see [INSERT_SECTION]
+A json representation of the compound dictionary, loaded in as <code>compoundDictionary</code>. This is the dictionary that is used to standardize the chemical names. For consistency, all keys are turned to lowercase and have certain characters removed by the <code>getKey()</code> function in <code>misc_functions.py</code>. All dictionary keys should consist only of alphanumeric characters, and so spaces and punctuation are removed. In this way, variants such as “NaAcetate”, “Na-acetate”, and “na acetate” can all be covered by the same “naacetate” key. To find how a specific compound has its name standardized, search this dictionary for the corresponding alphanumeric key.
 
 === <code>unknown_list.json</code> ===
 
