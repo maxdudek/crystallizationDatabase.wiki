@@ -4,7 +4,7 @@
 
 === <code>compound_dictionary.json</code> ===
 
-A json representation of the compound dictionary, loaded in as <code>compoundDictionary</code>. This is the dictionary that is used to standardize the chemical names. For consistency, all keys are turned to lowercase and have certain characters removed by the <code>getKey()</code> function in <code>misc_functions.py</code>. In this way, variants such as “NaAcetate”, “Na-acetate”, and “na acetate” can all be covered by the same “naacetate” key. For information on how the names are standardized, see [INSERT SECTION]
+A json representation of the compound dictionary, loaded in as <code>compoundDictionary</code>. This is the dictionary that is used to standardize the chemical names. For consistency, all keys are turned to lowercase and have certain characters removed by the <code>getKey()</code> function in <code>misc_functions.py</code>. In this way, variants such as “NaAcetate”, “Na-acetate”, and “na acetate” can all be covered by the same “naacetate” key. For information on how the names are standardized, see [INSERT_SECTION]
 
 === <code>unknown_list.json</code> ===
 
@@ -40,6 +40,4 @@ These 3 files show the relative frequencies of different compounds pulled out of
 
 === <code>details.txt</code>, <code>sensible_details</code>, and <code>unknown_details.txt</code> ===
 
-These files are useful in debugging as they show the raw crystallization details for a set of structures, along with the parsed compounds right below. <code>details.txt</code> contains every structure, <code>sensible_details</code> contains all “sensible” structures (that is, all of their compounds are in the <code>compoundDictionary</code>), and <code>unknown_details.txt</code> contains all structures which have a compound in the <code>unknownList</code>. [HOW TO CREATE THESE FILES]
-
-Test
+These files are useful in debugging as they show the raw crystallization details for a set of structures, along with the parsed compounds right below. <code>details.txt</code> contains every structure, <code>sensible_details</code> contains all “sensible” structures (that is, all of their compounds are in the <code>compoundDictionary</code>), and <code>unknown_details.txt</code> contains all structures which have a compound in the <code>unknownList</code>. [HOW_TO_CREATE_THESE_FILES]
