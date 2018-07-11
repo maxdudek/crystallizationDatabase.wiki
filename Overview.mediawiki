@@ -4,9 +4,11 @@ The HWI Crystallization Conditions Database is a Python based tool for searching
 
 == The Structure Class == 
 
-A Structure object is created for every structure in the PDB which includes crystallization details. Each Structure object has the following attributes:
+A Structure object is created for every structure in the PDB which includes crystallization details. Each Structure object contains the following attributes:
 * <code>String pdbid</code>: The unique 4-character PDB ID code
 * <code>String pmcid</code>: The PubMed Central ID (PMCID) of the paper associated with the structure (<code>pmcid=None</code> if no paper is available)
 * <code>String details</code>: The crystallization details of the structure, found under the "Experiment" tab of the PDB page.
 * <code>float pH</code>: The pH of the crystallization experiment, found under the "Experiment" tab of the PDB page (<code>pH=None</code> if no pH value is found).
 * <code>float temperature</code>: The temperature of the crystallization experiment in K, found under the "Experiment" tab of the PDB page (<code>temperature=None</code> if no temperature is found).
+* <code>String method</code>: The method of crystallization, found under the "Experiment" tab of the PDB page (<code>method=None</code> if no method is found).
+* <code>float resolution</code>: The High Overall resolution in ångströms, found under "Data Collection" in the "Experiment" tab of the PDB page (<code>resolution=None</code> if no resolution is found).
