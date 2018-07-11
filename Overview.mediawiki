@@ -1,6 +1,6 @@
 = Overview =
 
-The HWI Crystallization Conditions Database is a Python based tool for searching crystallization conditions uploaded to the PDB. 
+The HWI Crystallization Conditions Database is a Python based tool for searching crystallization conditions uploaded to the PDB. The database contains a method to parse the crystallization details in the PDB into a formatted list of compounds and their concentration, as well as a dictionary to standardize the names of the chemical compounds. This module also contains a tool to aid in expanding the dictionary.
 
 == The Structure Class == 
 
@@ -12,3 +12,9 @@ A Structure object is created for every structure in the PDB which includes crys
 * <code>float temperature</code>: The temperature of the crystallization experiment in K, found under the "Experiment" tab of the PDB page (<code>temperature=None</code> if no temperature is found).
 * <code>String method</code>: The method of crystallization, found under the "Experiment" tab of the PDB page (<code>method=None</code> if no method is found).
 * <code>float resolution</code>: The High Overall resolution in ångströms, found under "Data Collection" in the "Experiment" tab of the PDB page (<code>resolution=None</code> if no resolution is found).
+* <code>String[] sequences</code>: A list of all sequences associated with the structure, in the order they appear in the PDB.
+* <code>String[] compounds</code>: A formatted list of the chemical compounds in the crystallization details, followed by their concentration. This list is initialized as empty, but gets filled by the <code>structure.parseDetails()</code> function, which pulls out the compounds from the crystallization details and adds them to the list. See the section on parsing details below for more info.
+
+== Parsing Crystallization Details into Compounds List ==
+
+This database was built by parsing the inconsistently-formatted crystallization details in the PDB into a consistently formatted list of compounds for computational analysis.
