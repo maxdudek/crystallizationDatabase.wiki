@@ -17,6 +17,10 @@ A Structure object is created for every structure in the PDB which includes crys
 * <code>String[] sequences</code>: A list of all sequences associated with the structure, in the order they appear in the PDB.
 * <code>String[] compounds</code>: A formatted list of the chemical compounds in the crystallization details, followed by their concentration. This list is initialized as empty when the structure is created, but gets filled by the <code>structure.parseDetails()</code> function, which pulls out the compounds from the crystallization details and adds them to the list. See the section on parsing details below for more info.
 
+== Downloading and Storing Structure Objects ==
+
+The script <code>pdb_crystal_database.py</code> has the ability to generate and search 
+
 == Parsing Crystallization Details into Compounds List ==
 
 This database is built by parsing the inconsistently-formatted crystallization details in the PDB into a consistently formatted list of compounds for computational analysis. This is done through the <code>structure.parseDetails()</code> function, which extracts compound names, and the <code>structure.standardizeNames()</code> function, which standardizes the names of compounds based on a dictionary of the possible representations of each compound (see [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#compound_dictionaryjson compound_dictionary.json] for more info).
