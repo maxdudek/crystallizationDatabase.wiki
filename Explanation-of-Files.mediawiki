@@ -46,3 +46,15 @@ These 3 files show the relative frequencies of different compounds pulled out of
 === <code>details.txt</code>, <code>sensible_details</code>, and <code>unknown_details.txt</code> ===
 
 These files are useful in debugging as they show the raw crystallization details for a set of structures, along with the parsed compounds right below. <code>details.txt</code> contains every structure, <code>sensible_details</code> contains all “sensible” structures (that is, all of their compounds are in the <code>compoundDictionary</code>), and <code>unknown_details.txt</code> contains all structures which have a compound in the <code>unknownList</code>. These files are created with the <code>exportDetails()</code> function in <code>pdb_crystal_database.py</code>. The function <code>exportSensibleStructures()</code> also calls this function and exports the details of all sensible structures.
+
+== Structures ==
+
+Due to file size restrictions, the serialized Structure file <code>structures.pkl</code> is not part of the repository, but it can be downloaded [https://drive.google.com/open?id=1Y6Xt9i541fiuxOrX-37EgTWW1-xfLOkG here]. 
+
+IMPORTANT: For proper functionality, place the file in a directory named "Structures"
+
+For more information on how to use or create the Structure file, see [https://github.com/maxdudek/crystallizationDatabase/wiki/Overview#Downloading_and_Storing_Structure_Objects Downloading and Storing Structure Objects]
+
+=== <code>structures.pkl</code> and <code>sensible_structures.pkl</code> ===
+
+These files are binary files containing a serialized list of Structure objects using the Python module [https://docs.python.org/3/library/pickle.html <code>pickle</code>]. They are loaded into a Python list using <code>structureList = loadStructures(STRUCTURES_FILE)</code>, and can be written to using <code>writeStructures(structureList, STRUCTURES_FILE)</code>. To search through the database, the structureList must first be loaded from the file using this method. <code>sensible_structures.pkl</code> is not included in this repository, but it is created with the <code>exportSensibleStructures()</code> function. It contains a serialized list of only "sensible" structures - that is, every compound in the structure is recognized by the [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#compound_dictionaryjson compound dictionary].
