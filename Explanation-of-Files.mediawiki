@@ -41,3 +41,5 @@ These 3 files show the relative frequencies of different compounds pulled out of
 === <code>details.txt</code>, <code>sensible_details</code>, and <code>unknown_details.txt</code> ===
 
 These files are useful in debugging as they show the raw crystallization details for a set of structures, along with the parsed compounds right below. <code>details.txt</code> contains every structure, <code>sensible_details</code> contains all “sensible” structures (that is, all of their compounds are in the <code>compoundDictionary</code>), and <code>unknown_details.txt</code> contains all structures which have a compound in the <code>unknownList</code>. [HOW TO CREATE THESE FILES]
+
+Test
