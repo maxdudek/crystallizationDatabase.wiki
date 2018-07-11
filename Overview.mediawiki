@@ -20,19 +20,24 @@ A Structure object is created for every structure in the PDB which includes crys
 This database is built by parsing the inconsistently-formatted crystallization details in the PDB into a consistently formatted list of compounds for computational analysis. This is done through the <code>structure.parseDetails()</code> function, which extracts compound names, and the <code>structure.standardizeNames()</code> function, which standardizes the names of compounds based on a dictionary of the possible representations of each compound (see [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#compound_dictionaryjson compound_dictionary.json] for more info).
 
 Below is an example of the detail parsing for one structure (PBD ID 3DZU):
-<pre>
+
+<code>
 exampleStructure.details == "15-18% PEG 3350, 25mM MgCl2, 100mM NH4Cl, 5mM DTT and 0.1M MES, pH 6.5, VAPOR DIFFUSION, HANGING DROP, temperature 277K"
-</pre>
+</code>
+
 After parsing details:
-<pre>
+
+<code>
 exampleStructure.compounds == ['PEG 3350', '16.5%', 'mgcl2', '25', 'nh4cl', '100', 'dtt', '5', 'mes', '100.0']
-</pre>
+</code>
+
 The function pulls out each individual compound and places the concentration (in mM or %) directly after in the list.
 
 After standardizing names:
-<pre>
+
+<code>
 exampleStructure.compounds == ['PEG 3350', '16.5%', 'magnesium chloride', '25', 'ammonium chloride', '100', 'DTT', '5', 'MES', '100.0']
-</pre>
+</code>
 
 This example demonstrates several features of the detail parsing function:
 * Molar (M) and micromolar (uM) concentrations are converted to mM
