@@ -8,7 +8,7 @@ The script which allows the creation and searching of the crystallization databa
 from pdb_crystal_database import *
 </source>
 
-IMPORTANT: The use of the <code>structure.parseDetails()</code> function requires installation of the [https://www.nltk.org/install.html NLTK package]. If you do not need to modify the <code>structure.parseDetails()</code> function or can't install the package, remove the <code>nltk</code> imports in the script and be sure to download the prebuilt structure file using the link below. The details in that file have already been parsed, so there is no need to call the function. Skip to [[#Standardizing Chemical Names]] for information on how to search through the database.
+IMPORTANT: The use of the <code>structure.parseDetails()</code> function requires installation of the [https://www.nltk.org/install.html NLTK package]. If you do not need to modify the <code>structure.parseDetails()</code> function or can't install the package, remove the <code>nltk</code> imports in the script and be sure to download the prebuilt structure file using the link below. The details in that file have already been parsed, so there is no need to call the function. Skip to [https://github.com/maxdudek/crystallizationDatabase/wiki/Using-the-Database-Script#standardizing-chemical-names Standardizing Chemical Names] for information on how to search through the database.
 
 === Verifying File Locations ===
 
