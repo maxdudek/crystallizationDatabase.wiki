@@ -27,6 +27,8 @@ These two files are ordered dictionaries (using the <code>collections.OrderedDic
 but the second will use the ignored string in the key:
 <pre>"  $*": " ",</pre>
 
+The string is defined in the <code>wordReplacement()</code> function in <code>pdb_crystal_database.py</code>.
+
 === <code>smiles_dictionary.json</code> ===
 
 A dictionary which maps standardized chemical names to SMILES format, loaded as <code>smilesDictionary</code>. The dictionary must be added to manually, but the function <code>updateSmilesDictionary()</code> in <code>pdb_crystal_database.py</code> will add new chemical names to the dictionary, mapping to empty strings. Note that mixtures and names which consist of multiple compounds, such as tacsimate and “sodium hydrogen phosphate / potassium dihydrogen phosphate” will map to empty strings, because structures with those compounds should have been expanded into their individual components (see <code>structure.standardizeNames()</code>)
