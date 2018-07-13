@@ -8,9 +8,6 @@ The script which allowed the fast creation of the compound dictionary is <code>d
 
 The dictionary generating function is simply a script that iterates through a list of elements, and prompts the user to classify an element if it is unrecognized. The user can choose to add the element as a key in a dictionary, where it is assigned a value. The user can also choose to add the element to a list of ignored elements.
 
-
-=== Explanation of Input Files ===
-
 There are three important data structures used by the dictionary generator, which are stored in json input files:
 * The compound dictionary is the dictionary which is being built up by the dictionary generator. It is used as an input as well, because it will not prompt the user to add elements which are already found in the dictionary. By default, the dictionary is location in <code>Input\compound_dictionary.json</code>.
 * The unknownList is a list of elements ignored by the application. They may be unrecognized compounds, or the results of errors in the detail parser. The user can choose to add elements to this list. By default, the dictionary is location in <code>Input\unknown_list.json</code>.
@@ -18,6 +15,7 @@ There are three important data structures used by the dictionary generator, whic
 
 For more information on how these files are used in the database, see [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#Input Input Files]
 
+=== Explanation of Input Files ===
 
 The location of the input files is specified at the top of the script:
 
