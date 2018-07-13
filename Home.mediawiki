@@ -3,5 +3,8 @@ To understand the principles of the database, read the [https://github.com/maxdu
 For a tutorial on how to use the database script:
 [https://github.com/maxdudek/crystallizationDatabase/wiki/Using-the-Database-Script Using the Database Script]
 
+For a tutorial on how to use the dictionary generating script:
+[https://github.com/maxdudek/crystallizationDatabase/wiki/Using-the-Dictionary-Generating-Script Using the Dictionary Generating Script]
+
 For an explanation of all the files:
 [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files Explanation of Files]
