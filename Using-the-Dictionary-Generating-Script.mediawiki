@@ -2,20 +2,20 @@
 
 == Getting Started ==
 
-The script which allowed the fast creation of the compound dictionary is <code>dictionary_generator.py</code>. This script may have general purpose applications beyond building a dictionary of chemical compounds, and so this page explains how to configure the application.
+The script which allowed the fast creation of the [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#compound_dictionaryjson compound dictionary] is <code>dictionary_generator.py</code>. This script may have general purpose applications beyond building a dictionary of chemical compounds, and so this page explains how to configure the application.
 
-=== How the Application Works ===
+=== How the Command Line Application Works ===
 
 The dictionary generating function is simply a script that iterates through a list of elements, and prompts the user to classify an element if it is unrecognized. The user can choose to add the element as a key in a dictionary, where it is assigned a value. The user can also choose to add the element to a list of ignored elements.
 
 There are three important data structures used by the dictionary generator, which are stored in json input files:
 * The compound dictionary is the dictionary which is being built up by the dictionary generator. It is used as an input as well, because it will not prompt the user to add elements which are already found in the dictionary. By default, the dictionary is location in <code>Input\compound_dictionary.json</code>.
-* The unknownList is a list of elements ignored by the application. They may be unrecognized compounds, or the results of errors in the detail parser. The user can choose to add elements to this list. By default, the dictionary is location in <code>Input\unknown_list.json</code>.
-* The stopWords list is also a list of words ignored by the application. The difference between this list and the unknownList is that stop words are used by the <code>structure.parseDetails()</code> function to avoid treating plain English words as names of chemical compounds. If the dictionary generator is not being used to improve the database, then it will not be neccisary to add elements to this list. By default, the dictionary is location in <code>Input\stop_words.json</code>.
+* The unknownList is a list of elements ignored by the application. They may be unrecognized compounds, or the results of errors in the detail parser. The user can choose to add elements to this list. By default, the dictionary is location in [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#unknown_listjson <code>Input\unknown_list.json</code>].
+* The stopWords list is also a list of words ignored by the application. The difference between this list and the unknownList is that stop words are used by the <code>structure.parseDetails()</code> function to avoid treating plain English words as names of chemical compounds. If the dictionary generator is not being used to improve the database, then it will not be necessary to add elements to this list. By default, the dictionary is location in [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#stop_wordsjson <code>Input\stop_words.json</code>].
 
 For more information on how these files are used in the database, see [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#Input Input Files]
 
-=== Explanation of Input Files ===
+=== Specification of Input Files ===
 
 The location of the input files is specified at the top of the script:
 
@@ -25,12 +25,41 @@ UNKNOWN_LIST_FILE = "Input\\unknown_list.json"
 STOP_WORDS_FILE = "Input\\stop_words.json"
 </source>
 
-If you wish to start from scratch with blank input files, or use custom input files then change the filenames to the name of the file you would like to use. If the file specified does not exist, then a new blank file will be created with that name.
+The default input files are used to build the compound dictionary which standardizes the names for the database.
 
-NOTE: The file locations specified above are for a Windows file system. For a Unix file system, you may need to change the directory syntax from backslashes to forward slashes.
+If you wish to start from scratch with blank input files or use custom input files, then change the filenames to the name of the file you would like to use. If the file specified does not exist, then a new blank file will be created with that name.
+
+IMPORTANT: The file locations specified above are for a Windows file system. For a Unix file system, you may need to change the directory syntax from backslashes to forward slashes.
+
+NOTE: Never edit these files while the application is running, or the changes will be overwritten by the program.
 
 === Configure Inputs ===
 
+Below the filename specifications is the configuration for the possible inputs of the application. When the script reads an unrecognized compound (a compound that is not already in any of the data structures) it will prompt the user for an input. The following lines specify which input strings correspond to valid commands:
+
+<source lang="python">
+INPUT_SAME = "="
+INPUT_UNKNOWN = "unknown"
+INPUT_STOP_WORDS = "sw"
+INPUT_ADD_STOP_WORD = "add"
+INPUT_PASS = "pass"
+INPUT_UNDO = "u"
+INPUT_SAVE = "save"
+INPUT_QUIT = "quit"
+INPUT_QUIT_WITHOUT_SAVING = "quit no save" 
+</source> 
+
+
+Here is an explanation of every input option:
+* <code>INPUT_SAME</code>: Adds the current element to the dictionary exactly as it is. For example, <code>"sodium chloride"</code> would map to <code>"sodium chloride"</code>.
+* <code>INPUT_UNKNOWN</code>: Adds the current element to the unknownList
+* <code>INPUT_STOP_WORDS</code>: Adds all words in the element to the stopWords list. (Ex. if the element is <code>"well plate"</code>, then both <code>"well"</code> and <code>"plate"</code> will be added to the list).
+* <code>INPUT_ADD_STOP_WORD</code>: Adds a single word to the stopWord list. For example, using the default input <code>"add"</code>, <code>"add well"</code> will append <code>"well"</code> to the stopWords list. The word added does not necessarily need to be a part of the element that the application is currently asking about.
+* <code>INPUT_PASS</code>: Skips all instances of the element in the current session, temporarily. Useful if you don't want to classify an element right away, and want to move on to the next one.
+* <code>INPUT_UNDO</code>: If the last input added to the unknownList or the dictionary, this command will undo that action and re-prompt for the last element. It will not remove elements from stopWords. This command is not 100% reliable, so the best way to undo a mistake is to EXIT THE APPLICATION and change the corresponding text/json file directly.
+* <code>INPUT_SAVE</code>: Saves changes to all of the data structures in their respective files. By default, this happens automatically after every step.
+* <code>INPUT_QUIT</code>: Saves changes and exits the script.
+* <code>INPUT_QUIT_WITHOUT_SAVING</code>: Quit without saving.
 
 == Using the Dictionary Generator Application ==
 
@@ -40,5 +69,39 @@ To use the functionality of this script, either create a new script and import t
 from dictionary_generator import *
 </source>
 
+=== Getting the List ===
+
+The dictionary generator application needs a list of elements to go through in order to build the dictionary. This can be any list of strings, but for building the compound dictionary, it needs a list of compounds from the Structure objects that have had their details parsed. This can be done with the <code>getCompoundList()</code> function:
+
+<source lang="python">
+structureList = loadStructures(STRUCTURES_FILE)
+compoundList = getCompoundList(structureList)
+</source>
+
+First the script loads the Structure objects into a Python list from the serialized structure file. For more about the structure file, see [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#structures Structure File]
+
+By default, the <code>getCompoundList()</code> function sorts compounds by frequency, which allows more common compounds to be added to the dictionary first. If you are using your own list and would like to sort by frequency, use:
+
+<source lang="python">
+sortedList = sorted(yourList, key=lambda x: -counts[x])
+</source>
+
+=== Starting the Command Line Application ===
+
+Once you have a Python list that you want to use to generate a dictionary, run the application using the <code>generateDictionary()</code> function:
+
+<source lang="python">
+generateDictionary(yourList)
+</source>
+
+The application will begin iterating through the list. If it comes across an element which is not in any of the data structures (compoundDictionary, unknownList, stopWords), then it will prompt the user for classification. The data structures are built dynamically, so if an element is added to one of them, the application will not ask about it again in the same session. 
 
 === The <code>getKey()</code> Function ===
+
+It is important to understand the <code>getKey()</code> function in order to effectively use the dictionary generator. The function removes certain characters from a string such as spaces and punctuation, so that only alphanumeric characters remain. It also converts all of the characters to lowercase. It is used in the dictionary generator because the keys in the compound dictionary (and the unknownList) only consist of lowercase alphanumeric characters, to reduce the number of keys necessary. In this way, variants of the same compound such as “NaAcetate”, “Na-acetate”, and “na acetate” can all be covered by the same “naacetate” key. Essentially, the <code>getKey()</code> function will take an element of the list and return a valid dictionary key:
+
+<pre>
+getKey("Na-acetate”) == "naacetate”
+</pre>
+
+The implication of this is that if you attempt to add a key to the dictionary such as <code>"na-cl": "sodium chloride"</code>, then you will actually add the key as <code>"nacl"</code>. Furthermore, when iterating through the list, if the application comes across <code>"na cl"</code>, then it will be ignored since the corresponding key is already in the dictionary. If you wish to build your own dictionary and this behavior is not desired, then you will need to modify the <code>getKey()</code> function yourself. It is located in the <code>misc_functions.py</code> script. In the function is a list of characters to remove, as well as a command to convert the string into lowercase.
