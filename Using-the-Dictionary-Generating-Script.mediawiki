@@ -1,0 +1,46 @@
+= Using the Dictionary Generating Script =
+
+== Getting Started ==
+
+The script which allowed the fast creation of the compound dictionary is <code>dictionary_generator.py</code>. This script may have general purpose applications beyond building a dictionary of chemical compounds, and so this page explains how to configure the application.
+
+=== How the Application Works ===
+
+The dictionary generating function is simply a script that iterates through a list of elements, and prompts the user to classify an element if it is unrecognized. The user can choose to add the element as a key in a dictionary, where it is assigned a value. The user can also choose to add the element to a list of ignored elements.
+
+
+=== Explanation of Input Files ===
+
+There are three important data structures used by the dictionary generator, which are stored in json input files:
+* The compound dictionary is the dictionary which is being built up by the dictionary generator. It is used as an input as well, because it will not prompt the user to add elements which are already found in the dictionary. By default, the dictionary is location in <code>Input\compound_dictionary.json</code>.
+* The unknownList is a list of elements ignored by the application. They may be unrecognized compounds, or the results of errors in the detail parser. The user can choose to add elements to this list. By default, the dictionary is location in <code>Input\unknown_list.json</code>.
+* The stopWords list is also a list of words ignored by the application. The difference between this list and the unknownList is that stop words are used by the <code>structure.parseDetails()</code> function to avoid treating plain English words as names of chemical compounds. If the dictionary generator is not being used to improve the database, then it will not be neccisary to add elements to this list. By default, the dictionary is location in <code>Input\stop_words.json</code>.
+
+For more information on how these files are used in the database, see [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#Input Input Files]
+
+
+The location of the input files is specified at the top of the script:
+
+<source lang="python">
+COMPOUND_DICTIONARY_FILE = "Input\\compound_dictionary.json"
+UNKNOWN_LIST_FILE = "Input\\unknown_list.json"
+STOP_WORDS_FILE = "Input\\stop_words.json"
+</source>
+
+If you wish to start from scratch with blank input files, or use custom input files then change the filenames to the name of the file you would like to use. If the file specified does not exist, then a new blank file will be created with that name.
+
+NOTE: The file locations specified above are for a Windows file system. For a Unix file system, you may need to change the directory syntax from backslashes to forward slashes.
+
+=== Configure Inputs ===
+
+
+== Using the Dictionary Generator Application ==
+
+To use the functionality of this script, either create a new script and import the module, or import the module directly from the Python command line interface:
+
+<source lang="python">
+from dictionary_generator import *
+</source>
+
+
+=== The <code>getKey()</code> Function ===
