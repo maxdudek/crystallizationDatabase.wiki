@@ -58,8 +58,10 @@ The pre-built structure file has already had its crystallization details parsed 
 
 To parse the details of every compound in the list, call:
 <source lang="python">
-parseAllDetails(structureList)
+parseAllDetails(structureList, structureFile=STRUCTURES_FILE)
 </source>
+
+The optional parameter <code>structureFile</code> specifies where to save the list of Structure objects after they have been parsed.
 
 This will take about 90 seconds, and it will edit the compounds list of every structure and write the results to the structure file. This means that unless the <code>structure.parseDetails()</code> function is modified, this function does not need to be called multiple times. To make this function run faster, the <code>parseAllDetails()</code> function has an optional parameter <code>searchString</code>, which restricts parsing to only structures which include a specific substring in their crystallization details. This is useful if a change is made to <code>structure.parseDetails()</code> which only affects structures which contain a certain word or character combination.
 
@@ -68,8 +70,16 @@ This will take about 90 seconds, and it will edit the compounds list of every st
 To standardize the chemical names of the compounds based on the compound dictionary, call:
 
 <source lang="python">
-standardizeAllNames(structureList)
+standardizeAllNames(structureList, structureFile=STRUCTURES_FILE)
 </source>
+
+Note that once again, a structure file to write the results to is specified. It is important to save the list of structures after they are processed so that they will not need to be processed the next time they are loaded. If custom changes are made to the structures, they can be written to a file by calling the following function:
+
+<source lang="python">
+writeStructures(structureList, structureFile)
+</source>
+
+Where <code>structureList</code> specifies the list of structures to write, and <code>structureFile</code> specifies the name of the file to write them to.
 
 The next step is to export all of the Output files to verify the detail parsing and standardization:
 
@@ -100,3 +110,23 @@ specificStructure = getStructure(structureList, "3NNQ")
 </source>
 
 This will return the Structure object associated with the PDB ID 3NNQ.
+
+=== Creating a Database Subset ===
+
+Sometimes it is useful to work with a smaller subset of the database. To create a smaller list of structure objects from the larger structure list, call:
+
+<source lang="python">
+subsetList = getDatabaseSubset(structureList, pdbList)
+</source>
+
+Where pdbList is a list of PDB IDs of the structures to put in the subset.
+
+By default, the function only includes "sensible" structures in its output - that is, all of their compounds are recognized by the compound dictionary. The optional parameter <code>structureFile</code> can be used to specify an output file to write the subset list to. If no file is specified, the list can be written to a file later using the <code>writeStructures()</code> function as demonstrated above.
+
+An easy way to import a large list of PDB IDs is to use the <code>fileToList()</code> function located in <code>misc_functions.py</code>. This function takes every line in a text file and adds it as an element to a list. For example:
+
+<source lang="python">
+pdbList = fileToList("pdb_ids.txt")
+</source>
+
+This <code>pdbList</code> can then be used to create a database subset.
