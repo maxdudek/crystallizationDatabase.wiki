@@ -60,6 +60,7 @@ Here is an explanation of every input option:
 * <code>INPUT_SAVE</code>: Saves changes to all of the data structures in their respective files. By default, this happens automatically after every step.
 * <code>INPUT_QUIT</code>: Saves changes and exits the script.
 * <code>INPUT_QUIT_WITHOUT_SAVING</code>: Quit without saving.
+* Any other input will result in a dictionary value being added to the dictionary, with the specified element as the key. For example, if the application prompts the user about <code>"nacl"</code>, and the user enters <code>"sodium chloride"</code>, then the key <code>"nacl": "sodium chloride"</code> will be added to the dictionary.
 
 == Using the Dictionary Generator Application ==
 
