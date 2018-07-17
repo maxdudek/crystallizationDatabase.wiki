@@ -128,3 +128,13 @@ pdbList = fileToList("pdb_ids.txt")
 </source>
 
 This <code>pdbList</code> can then be used to create a database subset.
+
+== Advanced Functionality ==
+
+=== Debugging the <code>structure.parseDetails()</code> Function ===
+
+If you want to modify the <code>structure.parseDetails()</code> function to include more structures, or you want to see why the function outputted a certain compound list, you can run the function in debug mode for a specific compound. Doing so will print out every step of the function, which is useful in determining which step has gone wrong, or is producing an undesirable outcome. To run the function in debug mode for a specific structure, you'll need to know the PDB ID of that structure:
+
+<source lang="python">
+getStructure(structureList, "3NNQ").parseDetails(debug=True) 
+</source>
