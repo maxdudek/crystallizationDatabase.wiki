@@ -8,6 +8,8 @@ The scripts import lists and dictionaries from files in json format using the [h
 
 A json representation of the compound dictionary, loaded in as <code>compoundDictionary</code>. This is the dictionary that is used to standardize the chemical names. For consistency, all keys are turned to lowercase and have certain characters removed by the <code>getKey()</code> function in <code>misc_functions.py</code>. All dictionary keys should consist only of alphanumeric characters, and so spaces and punctuation are removed. In this way, variants such as “NaAcetate”, “Na-acetate”, and “na acetate” can all be covered by the same “naacetate” key. To find how a specific compound has its name standardized, search this dictionary for the corresponding alphanumeric key.
 
+Some compounds in the dictionary actually refer to multiple compounds. For example, <code>"MES / tris"</code> refers to a mixture of the two compounds. In these cases, the individual compounds are delimited by the string <code>" / "</code>, and are parsed into individual compounds by the <code>structure.standardizeNames()</code> function.
+
 === <code>unknown_list.json</code> ===
 
 A json representation of a list of unknown compounds, loaded in as <code>unknownList</code>. This list is used to mark compounds that are pulled out of the <code>structure.parseDetails()</code> function, but have no known connection to a chemical compound. As such, this list tells <code>dictionary_generator.py</code> to ignore these compounds, as they should not be added to the compound dictionary. Most of the elements in this list mark errors in the output of <code>structure.parseDetails()</code>, which has pulled out strings from the crystallization details which are not compounds.
