@@ -45,7 +45,8 @@ After standardizing names:
 exampleStructure.compounds == ['PEG 3350', '16.5%', 'magnesium chloride', '25', 'ammonium chloride', '100', 'DTT', '5', 'MES', '100.0']
 </code>
 
-This example demonstrates several features of the detail parsing function:
+This example demonstrates several features of the detail parsing function, which include:
+* The reservoir solution is isolated from the protein solution/cryoprotectant
 * Molar (M) and micromolar (uM) concentrations are converted to mM
 * Percent (%) concentrations can be associated with (w/v) or (v/v) specifications (e.g. <code>'20% w/v'</code>)
 * Ranges of concentrations are averaged to produce one concentration for each compound
