@@ -106,3 +106,8 @@ getKey("Na-acetate”) == "naacetate”
 </pre>
 
 The implication of this is that if you attempt to add a key to the dictionary such as <code>"na-cl": "sodium chloride"</code>, then you will actually add the key as <code>"nacl"</code>. Furthermore, when iterating through the list, if the application comes across <code>"na cl"</code>, then it will be ignored since the corresponding key is already in the dictionary. If you wish to build your own dictionary and this behavior is not desired, then you will need to modify the <code>getKey()</code> function yourself. It is located in the <code>misc_functions.py</code> script. In the function is a list of characters to remove, as well as a command to convert the string into lowercase.
+
+=== Automatic Dictionary Key Additions ===
+
+As you add to the dictionary, the dictionary generator will automatically add keys to speed up generation. The dictionary will add a key for the value that you just entered, if such a key does not yet exist. For example, if you add the value <code>"sodium chloride"</code> for the key <code>"nacl"</code>, then another key will be created for <code>"sodiumchloride"</code> (without a space, since it's a key - see the <code>getKey()</code> function above) which also maps to the <code>"sodium chloride"</code>.
+
