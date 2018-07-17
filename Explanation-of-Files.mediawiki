@@ -47,7 +47,7 @@ These files are not included in the repository, but can be created by the script
 
 === <code>compound_frequency.txt</code>, <code>unknown_frequency.txt</code>, and <code>pending_frequency.txt</code> ===
 
-These 3 files show the relative frequencies of different compounds pulled out of the details. <code>compound_frequency.txt</code> shows the frequency of recognized compounds (compounds that are in the compound dictionary), <code>unknown_frequency.txt</code> shows the frequency of compounds in the unknownList, and <code>pending_frequency.txt</code> shows the frequency of compounds in neither (that is, they are pending classification). These files can be created using the function <code>exportCompoundFrequencies()</code>, by setting the <code>mode</code> parameter to “recognized”, “unknown”, or “pending” respectively.
+These 3 files show the relative frequencies of different compounds pulled out of the details. <code>compound_frequency.txt</code> shows the frequency of recognized compounds (compounds that are in the compound dictionary), <code>unknown_frequency.txt</code> shows the frequency of compounds in the unknownList, and <code>pending_frequency.txt</code> shows the frequency of compounds in neither (that is, they are pending classification). These files can be created using the function <code>getCompoundFrequencies()</code>, by setting the <code>mode</code> parameter to “recognized”, “unknown”, or “pending” respectively, and by specifying an <code>outputFilename</code> parameter.
 
 === <code>details.txt</code>, <code>sensible_details</code>, and <code>unknown_details.txt</code> ===
 
