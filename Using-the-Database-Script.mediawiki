@@ -138,3 +138,19 @@ If you want to modify the <code>structure.parseDetails()</code> function to incl
 <source lang="python">
 getStructure(structureList, "3NNQ").parseDetails(debug=True) 
 </source>
+
+=== Analyzing the Compound Dictionary ===
+
+To get a list of every unique compound in the dictionary:
+
+<source lang="python">
+uniqueCompounds = list(set(compoundDictionary.values())) 
+</source>
+
+To get a dictionary which maps every unique compound to its frequency in a structureList:
+
+<source lang="python">
+freqDictionary = getCompoundFrequencies(structureList)
+</source>
+
+The optional parameter <code>outputFilename</code> in this function will specify a text file to export the frequencies to.
