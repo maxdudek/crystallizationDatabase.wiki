@@ -111,3 +111,8 @@ The implication of this is that if you attempt to add a key to the dictionary su
 
 As you add to the dictionary, the dictionary generator will automatically add keys to speed up generation. The dictionary will add a key for the value that you just entered, if such a key does not yet exist. For example, if you add the value <code>"sodium chloride"</code> for the key <code>"nacl"</code>, then another key will be created for <code>"sodiumchloride"</code> (without a space, since it's a key - see the <code>getKey()</code> function above) which also maps to the <code>"sodium chloride"</code>.
 
+To turn this feature off, use the <code>autoAdd</code> parameter in the <code>generateDictionary()</code> function:
+
+<source lang="python">
+generateDictionary(yourList, autoAdd=False)
+</source>
