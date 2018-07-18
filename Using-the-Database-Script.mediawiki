@@ -82,7 +82,7 @@ Where <code>structureList</code> specifies the list of structures to write, and 
 The next step is to export all of the Output files to verify the detail parsing and standardization:
 
 <source lang="python">
-exportOutputFiles()
+exportOutputFiles(structureList)
 </source>
 
 For an explanation of each of the Output files, see [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#Output Output]
