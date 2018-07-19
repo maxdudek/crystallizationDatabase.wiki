@@ -109,6 +109,12 @@ specificStructure = getStructure(structureList, "3NNQ")
 
 This will return the Structure object associated with the PDB ID 3NNQ.
 
+To get a list of JUST the compound names (and not the concentration) of a specific structure, use Python's list slicing notation to get a list of every other element:
+
+<source lang="python">
+compoundNames = structure.compounds[::2]
+</source>
+
 === Creating a Database Subset ===
 
 Sometimes it is useful to work with a smaller subset of the database. To create a smaller list of structure objects from the larger structure list, call:
