@@ -2,6 +2,10 @@
 
 If you wish to update the database with information from newer structures, or can't access the pre-built structure file, then you can use the <code>download_structures.py</code> script to download structure information from the PDB and put it into a serialized structure file. Note that depending on internet speed this process takes 5-10 hours, so unless it is important to collect new information not included in the original file, it is recommended to download the original file.
 
+== Installing the <code>requests</code> Package ==
+
+In order to make 
+
 == Creating the Structure File from Scratch ==
 
 If you want to update the database to include new information from the PDB, or downloading the file is not an option, the structure file can be created from scratch by scraping data from the PDB. 
