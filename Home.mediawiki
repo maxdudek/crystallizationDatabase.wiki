@@ -6,5 +6,8 @@ For a tutorial on how to use the database script:
 For a tutorial on how to use the dictionary generating script:
 [https://github.com/maxdudek/crystallizationDatabase/wiki/Using-the-Dictionary-Generating-Script Using the Dictionary Generating Script]
 
+For a tutorial on how to build or update the database by scrapping data from the PDB:
+[https://github.com/maxdudek/crystallizationDatabase/wiki/Downloading-the-Structures-from-the-PDB Downloading the Structures from the PDB]
+
 For an explanation of all the files:
 [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files Explanation of Files]
