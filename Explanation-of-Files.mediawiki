@@ -35,7 +35,15 @@ The string is defined in the <code>wordReplacement()</code> function in <code>pd
 
 === <code>smiles_dictionary.json</code> ===
 
-A dictionary which maps standardized chemical names to SMILES format, loaded as <code>smilesDictionary</code>. The dictionary must be added to manually, but the function <code>updateSmilesDictionary()</code> in <code>pdb_crystal_database.py</code> will add new chemical names to the dictionary, mapping to empty strings. Note that mixtures and names which consist of multiple compounds, such as tacsimate and “sodium hydrogen phosphate / potassium dihydrogen phosphate” will map to empty strings, because structures with those compounds should have been expanded into their individual components (see <code>structure.standardizeNames()</code>)
+A dictionary which maps standardized chemical names to SMILES format, loaded as <code>smilesDictionary</code>. The dictionary must be added to manually, but the function <code>updateMiscDictionaries()</code> in <code>pdb_crystal_database.py</code> will add new chemical names to the dictionary, mapping to empty strings. Note that mixtures and names which consist of multiple compounds, such as tacsimate and “sodium hydrogen phosphate / potassium dihydrogen phosphate” will map to empty strings, because structures with those compounds should have been expanded into their individual components (see <code>structure.standardizeNames()</code>)
+
+=== <code>classification_dictionary.json</code> ===
+
+A json dictionary which maps every unique compound in the compound dictionary to a list of classifications (e.g. "Salt", "Buffer", "Polymer", etc.). The function <code>updateMiscDictionaries()</code> updates this dictionary to include new compounds recently added to the compound dictionary, and maps them to blank lists. Some compounds, such as PEG, are given classifications automatically. 
+
+=== <code>c3_chemicals.json</code> ===
+
+A json dictionary of chemicals which comes from the list of chemicals used at the [https://research.csiro.au/crystal/ Collaborative Crystallization Center (C3)]. This file is used to help automatically classify some of the new compounds added to the compound dictionary, by adding their respective classification list to <code>classification_dictionary.json</code> if it appears in the c3 chemical list.
 
 === <code>stop_words.json</code> ===
 
