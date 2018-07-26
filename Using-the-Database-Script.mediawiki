@@ -188,7 +188,7 @@ What if you didn't want to go through all of this every time you wanted to look 
 subset3frequency = getSetFrequencies(myStructureList, requiredCompounds='HEPES', csvFilename='subset_frequency.csv' , subsetLength=3)
 </source>
 
-Here the <code>subsetLength</code> parameter specifies that you don't want to look for absolute, complete sets, but instead subsets of length 3. This will output a dictionary which maps every possible 3-compound subset to its frequency in the compound list. It doesn't only count structures which contain EXACTLY those 3 compounds, but all structures which contain AT LEAST those three. The <code>csvFilename</code> parameter specifies a TAB-DELIMITED csv file where this data can be written to. Another optional <code>textFilename</code> parameter specifies the location of a text file output, which is more easily readable.
+Here the <code>subsetLength</code> parameter specifies that you don't want to look for absolute, complete sets, but instead subsets of length 3. This will output a dictionary which maps every possible 3-compound subset (which contains 'HEPES') to its frequency in the compound list. It doesn't only count structures which contain EXACTLY those 3 compounds, but all structures which contain AT LEAST those three. The <code>csvFilename</code> parameter specifies a TAB-DELIMITED csv file where this data can be written to. Another optional <code>textFilename</code> parameter specifies the location of a text file output, which is more easily readable.
 
 
 For more about how frozensets work in Python, see [https://docs.python.org/3.7/library/stdtypes.html#frozenset frozenset].
