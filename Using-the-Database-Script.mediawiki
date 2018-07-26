@@ -130,6 +130,16 @@ pdbList = fileToList("pdb_ids.txt")
 
 This <code>pdbList</code> can then be used to create a database subset.
 
+=== Exporting the database to a csv file ===
+
+If you wish to export a list of structures to a TAB-DELIMITED csv file (some compound names contain commas, making comma-delimited files unusable), you can do so with the <code>exportCsv()</code> function:
+
+<source lang="python">
+exportCsv(myStructureList, "my_csv_file.csv")
+</source>
+
+For more information on the format of the csv file which is exported, see [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#codesensible_structurescsvcode Explanation of Files].
+
 == Advanced Functionality ==
 
 === Debugging the <code>structure.parseDetails()</code> Function ===
@@ -155,3 +165,30 @@ freqDictionary = getCompoundFrequencies(structureList)
 </source>
 
 The optional parameter <code>outputFilename</code> in this function will specify a text file to export the frequencies to.
+
+=== Analyzing Set Frequency ===
+
+Every structure in the database contains a set of compounds used to crystallize that structures. These sets can be analyzed as sets in discrete mathematics, which contain an unordered grouping of elements. The function <code>getSetFrequencies()</code> will return a dictionary which maps every unique set of compounds (as a python frozenset) to its frequency in the database. Here's an example of how it's used:
+
+<source lang="python">
+setFrequency = getSetFrequencies(myStructureList, requiredCompounds=['HEPES', 'ammonium sulfate'])
+s = frozenset(['HEPES', 'ammonium sulfate', 'PEG 3350'])
+pegFreq = setFrequency[s]
+listOfSupersets = [t for t in setFrequency.keys() if t.issuperset(s)] # A list of every set containing the elements in s
+pegFreq2 = 0
+for a in listOfSupersets:
+	pegFreq2 += setFrequency[a]
+</source>
+
+The function will search through <code>myStructureList</code> and find the frequency of every unique set of compounds. The <code>requiredCompounds</code> parameter specifics a list of compounds which must be included in every set, so the resulting dictionary <code>setFrequency</code> only contains sets of compounds which contain ammonium sulfate and HEPES. The variable pegFreq is an integer which refers to the number of structures in <code>myStructureList</code> which contain HEPES, ammonium sulfate, and PEG 3350, but no other compounds. pegFreq2 will refer to the number of structures which contain AT LEAST HEPES, ammonium sulfate, and PEG 3350, because it also includes the frequency of every superset of the given set.
+
+For more about how frozensets work in Python, see [https://docs.python.org/3.7/library/stdtypes.html#frozenset frozenset].
+
+To read more about the default set frequency files, see [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#codeset_frequencytxtcode <code>set_frequency.txt</code>].
+
+If you want to perform your own analysis on sets of compounds, here is how to convert the list of compounds into a hashable set data structure which can be put into dictionaries:
+
+<source lang="python">
+for structure in structureList:
+	setOfCompounds = frozenset(structure.compounds[::2])
+</source>
