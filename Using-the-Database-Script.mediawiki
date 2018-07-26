@@ -182,6 +182,15 @@ for a in listOfSupersets:
 
 The function will search through <code>myStructureList</code> and find the frequency of every unique set of compounds. The <code>requiredCompounds</code> parameter specifics a list of compounds which must be included in every set, so the resulting dictionary <code>setFrequency</code> only contains sets of compounds which contain ammonium sulfate and HEPES. The variable pegFreq is an integer which refers to the number of structures in <code>myStructureList</code> which contain HEPES, ammonium sulfate, and PEG 3350, but no other compounds. pegFreq2 will refer to the number of structures which contain AT LEAST HEPES, ammonium sulfate, and PEG 3350, because it also includes the frequency of every superset of the given set.
 
+What if you didn't want to go through all of this every time you wanted to look at subset frequency instead of complete set frequency? You can generate a dictionary which finds the frequency of all subsets of a certain length using:
+
+<source lang="python">
+subset3frequency = getSetFrequencies(myStructureList, requiredCompounds='HEPES', csvFilename='subset_frequency.csv' , subsetLength=3)
+</source>
+
+Here the <code>subsetLength</code> parameter specifies that you don't want to look for absolute, complete sets, but instead subsets of length 3. This will output a dictionary which maps every possible 3-compound subset to its frequency in the compound list. It doesn't only count structures which contain EXACTLY those 3 compounds, but all structures which contain AT LEAST those three. The <code>csvFilename</code> parameter specifies a TAB-DELIMITED csv file where this data can be written to. Another optional <code>textFilename</code> parameter specifies the location of a text file output, which is more easily readable.
+
+
 For more about how frozensets work in Python, see [https://docs.python.org/3.7/library/stdtypes.html#frozenset frozenset].
 
 To read more about the default set frequency files, see [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#codeset_frequencytxtcode <code>set_frequency.txt</code>].
