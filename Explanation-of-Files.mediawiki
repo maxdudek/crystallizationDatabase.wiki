@@ -1,5 +1,25 @@
 = Explanation of Files =
 
+== Scripts ==
+
+All scripts are written using Python 3.
+
+=== <code>pdb_crystal_database.py</code> ===
+
+This is the main script of the project which contains functions for searching and manipulating the database. It defines the Structure class, as well as the detail parsing function and the function to standardize the names of compounds. For more information on how to use the functions in this script, see [https://github.com/maxdudek/crystallizationDatabase/wiki/Using-the-Database-Script Using the Database Script] or the in-code documentation.
+
+=== <code>download_structures.py</code> ===
+
+This script is used to download structure information from the PDB and create Structure objects for the database. For more information on how to download structures from the PDB, see [https://github.com/maxdudek/crystallizationDatabase/wiki/Downloading-the-Structures-from-the-PDB Downloading Structures from the PDB] or the in-code documentation.
+
+=== <code>dictionary_generator.py</code> ===
+
+This script contains an application used to aid in the manual creation of the compound dictionary. For more information on how to use this script see [https://github.com/maxdudek/crystallizationDatabase/wiki/Using-the-Dictionary-Generating-Script Using the Dictionary Generating Script] or the in-code documentation.
+
+=== <code>misc_functions.py</code> ===
+
+This code contains simple functions which are imported and used by the other scripts. For more information on the functions in this script see the in-code documentation.
+
 == Input ==
 
 The scripts import lists and dictionaries from files in json format using the [https://docs.python.org/3/library/json.html <code>json</code>] Python module.
