@@ -108,3 +108,5 @@ This is a TAB-DELIMITED csv file which contains all of the information for all "
 === <code>sensible_structures.xml</code> ===
 
 This file is an xml representation of the sensible structures list, created to make it easier to import the data into other programs. This file contains exactly the same information as <code>sensible_structures.pkl</code>, but in a more readable format. Just like <code>sensible_structures.pkl</code>, it is created with the <code>exportOutputFiles()</code> function. An xml file of any structure list can be created by using the <code>exportXml()</code> function in <code>pdb_crystal_database.py</code>.
+
+NOTE: Generating XML files, especially for large lists of structures, can consume a lot of memory, and may cause the program to run out of memory before writing to the file.
