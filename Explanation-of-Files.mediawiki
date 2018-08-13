@@ -85,10 +85,6 @@ This file shows the relative frequencies of the entire sets of compounds in stru
 
 These files contain exactly the same information as their text counterparts above, but in an easily parse-able TAB-DELIMITED csv format. They are created using the same functions as their text counterparts, except the <code>csvFilename</code> parameter must also be specified.
 
-=== <code>sensible_structures.csv</code> ===
-
-This is a TAB-DELIMITED csv file which contains all of the information for all "sensible" structures (in which every compound is recognized by the compound dictionary) EXCEPT the raw crystallization details text. The first six columns represent the PDB ID, PMCID, method, resolution, temperature, and pH respectively. The next 24 columns are reserved for the list of compounds and their concentrations (the maximum number of compounds is 12, and every compound has a concentration field). The remaining columns are a list of all sequences associated with each structure. A csv file can be created for a specific list of structures by using the function <code>exportCsv()</code> in <code>pdb_crystal_database.py</code>.
-
 === <code>details.txt</code>, <code>sensible_details.txt</code>, <code>nonsensible_details.txt</code>, and <code>unknown_details.txt</code> ===
 
 These files are useful in debugging as they show the raw crystallization details for a set of structures, along with the parsed compounds right below. <code>details.txt</code> contains every structure, <code>sensible_details</code> contains all “sensible” structures (that is, all of their compounds are in the <code>compoundDictionary</code>), <code>nonsensible_details.txt</code> contains all non-sensible structures, and <code>unknown_details.txt</code> contains all structures which have a compound in the <code>unknownList</code>. These files are created with the <code>exportDetails()</code> function in <code>pdb_crystal_database.py</code>. The function <code>exportSensibleStructures()</code> also calls this function and exports the details of all sensible structures.
@@ -104,3 +100,11 @@ For more information on how to use or create the Structure file, see [https://gi
 === <code>structures.pkl</code> and <code>sensible_structures.pkl</code> ===
 
 These files are binary files containing a serialized list of Structure objects using the Python module [https://docs.python.org/3/library/pickle.html <code>pickle</code>]. They are loaded into a Python list using <code>structureList = loadStructures(STRUCTURES_FILE)</code>, and can be written to using <code>writeStructures(structureList, STRUCTURES_FILE)</code>. To search through the database, the structureList must first be loaded from the file using this method. <code>sensible_structures.pkl</code> is not included in this repository, but it is created with the <code>exportSensibleStructures()</code> function. It contains a serialized list of only "sensible" structures - that is, every compound in the structure is recognized by the [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#compound_dictionaryjson compound dictionary].
+
+=== <code>sensible_structures.csv</code> ===
+
+This is a TAB-DELIMITED csv file which contains all of the information for all "sensible" structures (in which every compound is recognized by the compound dictionary) EXCEPT the raw crystallization details text. The first six columns represent the PDB ID, PMCID, method, resolution, temperature, and pH respectively. The next 24 columns are reserved for the list of compounds and their concentrations (the maximum number of compounds is 12, and every compound has a concentration field). The remaining columns are a list of all sequences associated with each structure. A csv file can be created for a specific list of structures by using the function <code>exportCsv()</code> in <code>pdb_crystal_database.py</code>.
+
+=== <code>sensible_structures.xml</code> ===
+
+This file is an xml representation of the sensible structures list, created to make it easier to import the data into other programs. This file contains exactly the same information as <code>sensible_structures.pkl</code>, but in a more readable format. Just like <code>sensible_structures.pkl</code>, it is created with the <code>exportOutputFiles()</code> function. An xml file of any structure list can be created by using the <code>exportXml()</code> function in <code>pdb_crystal_database.py</code>.
