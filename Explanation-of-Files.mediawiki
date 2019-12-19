@@ -87,6 +87,8 @@ These files are useful in debugging as they show the raw crystallization details
 
 == Structures ==
 
+NOTE: All files in the <code>Structures</code> directory are data files, tracked using [https://git-lfs.github.com Git Large File System].
+
 For more information on how to use or create the Structure files, see [https://github.com/maxdudek/crystallizationDatabase/wiki/Overview#Downloading_and_Storing_Structure_Objects Downloading and Storing Structure Objects]
 
 === <code>structures.pkl</code> and <code>sensible_structures.pkl</code> ===
