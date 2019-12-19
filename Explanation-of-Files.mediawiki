@@ -61,10 +61,6 @@ A dictionary which maps standardized chemical names to SMILES format, loaded as 
 
 A json dictionary which maps every unique compound in the compound dictionary to a list of classifications (e.g. "Salt", "Buffer", "Polymer", etc.). The function <code>updateMiscDictionaries()</code> updates this dictionary to include new compounds recently added to the compound dictionary, and maps them to blank lists. Some compounds, such as PEG, are given classifications automatically. This dictionary is loaded into the database script as <code>classificationDictionary</code>.
 
-=== <code>c3_chemicals.json</code> ===
-
-A json dictionary of chemicals which comes from the list of chemicals used at the [https://research.csiro.au/crystal/ Collaborative Crystallization Center (C3)]. This file is used to help automatically classify some of the new compounds added to the compound dictionary, by adding their respective classification list to <code>classification_dictionary.json</code> if it appears in the c3 chemical list.
-
 === <code>stop_words.json</code> ===
 
 A list of words that should be ignored in the <code>structure.parseDetails()</code> function, loaded as <code>stopWords</code>. Most of these words are plain English words, and this list is used to differentiate them from chemical compounds. This list can be added to in <code>dictionary_generator.py</code>.
@@ -91,15 +87,11 @@ These files are useful in debugging as they show the raw crystallization details
 
 == Structures ==
 
-Due to file size restrictions, the serialized Structure file <code>structures.pkl</code> is not part of the repository, but it can be downloaded [https://drive.google.com/open?id=1Y6Xt9i541fiuxOrX-37EgTWW1-xfLOkG here]. 
-
-IMPORTANT: For proper functionality, place the file in a directory named "Structures"
-
-For more information on how to use or create the Structure file, see [https://github.com/maxdudek/crystallizationDatabase/wiki/Overview#Downloading_and_Storing_Structure_Objects Downloading and Storing Structure Objects]
+For more information on how to use or create the Structure files, see [https://github.com/maxdudek/crystallizationDatabase/wiki/Overview#Downloading_and_Storing_Structure_Objects Downloading and Storing Structure Objects]
 
 === <code>structures.pkl</code> and <code>sensible_structures.pkl</code> ===
 
-These files are binary files containing a serialized list of Structure objects using the Python module [https://docs.python.org/3/library/pickle.html <code>pickle</code>]. They are loaded into a Python list using <code>structureList = loadStructures(STRUCTURES_FILE)</code>, and can be written to using <code>writeStructures(structureList, STRUCTURES_FILE)</code>. To search through the database, the structureList must first be loaded from the file using this method. <code>sensible_structures.pkl</code> is not included in this repository, but it is created with the <code>exportSensibleStructures()</code> function. It contains a serialized list of only "sensible" structures - that is, every compound in the structure is recognized by the [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#compound_dictionaryjson compound dictionary].
+These files are binary files containing a serialized list of Structure objects using the Python module [https://docs.python.org/3/library/pickle.html <code>pickle</code>]. They are loaded into a Python list using <code>structureList = loadStructures(STRUCTURES_FILE)</code>, and can be written to using <code>writeStructures(structureList, STRUCTURES_FILE)</code>. To search through the database, the structureList must first be loaded from the file using this method. <code>sensible_structures.pkl</code> is created with the <code>exportSensibleStructures()</code> function. It contains a serialized list of only "sensible" structures - that is, every compound in the structure is recognized by the [https://github.com/maxdudek/crystallizationDatabase/wiki/Explanation-of-Files#compound_dictionaryjson compound dictionary].
 
 === <code>sensible_structures.csv</code> ===
 
