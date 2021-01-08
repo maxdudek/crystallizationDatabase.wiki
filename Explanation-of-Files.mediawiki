@@ -1,6 +1,6 @@
 = Explanation of Files =
 
-== Scripts ==
+== src ==
 
 All scripts are written using Python 3.
 
