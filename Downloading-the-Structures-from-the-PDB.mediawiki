@@ -16,10 +16,10 @@ If this doesn't work, follow the instructions [http://docs.python-requests.org/e
 
 == Updating the Structure File to Include New Structures ==
 
-If you already have a structure file and would like to add recent additions to the PDB into the database, simply run the script directly from the command line, when in the same directory:
+If you already have a structure file and would like to add recent additions to the PDB into the database, simply run the script directly from the command line, when in the root repo directory:
 
 <pre>
-$ python download_structures.py
+$ python src/download_structures.py
 </pre>
 
 Ensure that the <code>STRUCTURES_FILE</code> variable points to the correct structure file (by default, it points to <code>/Structures/structures.pkl</code>)
@@ -40,10 +40,10 @@ The function <code>fetchStructures()</code> is responsible for building the stru
 
 If the structures file can't be downloaded, or needs to be updated, it can be created by scraping information from the PDB. If the structure file is being built from scratch, it should be removed from the directory before beginning. To also re-check PDB IDs in <code>pdbs_without_details.json</code> for newly added details, simply remove the file and it will be recreated.
 
-To build the structure file from scratch, simply run the script in the terminal:
+To build the structure file from scratch, simply run the script in the terminal from the root directory of the repo:
 
 <pre>
-$ python download_structures.py
+$ python src/download_structures.py
 </pre>
 
 Once the script is running, it will check every PDB ID for crystallization details, adding to <code>pdbs_without_details.json</code> if there are none, and to <code>structures.pkl</code> if there are. It is completely safe to exit the script by KeyboardInterrupt (Ctrl+C). By default, the function saves to the structure file every 100 PDBs, meaning if the script exits, ~50 unsaved structures will be lost. However, when the script is run again, these structures will simply be re-downloaded. This number can be tweaked by the optional <code>saveFrequency</code> parameter in the <code>fetchStructures()</code> function (check the bottom of the script to see where this function is called). Increasing this number will save less frequently and will thus be faster, but more structures will have to be re-downloaded if the script is quit. 
