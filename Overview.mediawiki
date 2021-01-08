@@ -6,6 +6,8 @@ The HWI Crystallization Conditions Database is a Python based tool for searching
 
 Running the scripts in this module requires [https://www.python.org/getit/ Python 3.6] or greater. Other required packages are explained as they are needed.
 
+NOTE: Any additional scripts should be created in <code>src/</code>, but run in the root directory of the repo.
+
 == The Structure Class == 
 
 A Structure object is created for every structure in the PDB which includes crystallization details. Each Structure object contains the following attributes:
